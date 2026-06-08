@@ -5,6 +5,7 @@ import { AddTaskModal } from '../components/AddTaskModal';
 import { TrialFeatureGate } from '../components/TrialFeatureGate';
 import { useAuth } from '../hooks/useAuth';
 import { taskService, type DayTask, type TaskPriority } from '../services/taskService';
+import { isNonPayingUser } from '../services/subscription';
 
 type TaskFilter = 'todas' | 'pendentes' | 'concluidas';
 type TaskSort = 'prioridade' | 'prazo' | 'nome';
@@ -188,7 +189,7 @@ export function DailyTasksPage() {
       {showModal && <AddTaskModal onClose={() => setShowModal(false)} onAdd={handleAddTask} />}
 
       <TrialFeatureGate
-        isTrialUser={Boolean(user?.usuarioTeste)}
+        isTrialUser={isNonPayingUser(user)}
         title="Tarefas Bloqueadas"
         description="Assine um plano para gerenciar tarefas diárias, prioridades e alertas"
       >

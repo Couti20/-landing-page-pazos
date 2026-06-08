@@ -30,6 +30,7 @@ class AuthUser(BaseModel):
     fullName: str
     email: str
     oab: str
+    plan: str = "light"
     setupCompleted: bool = False  # persiste entre dispositivos via banco
 
 

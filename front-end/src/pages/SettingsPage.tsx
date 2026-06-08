@@ -13,6 +13,7 @@ import {
 import { AppLayout } from '../layouts/AppLayout';
 import { TrialFeatureGate } from '../components/TrialFeatureGate';
 import { useAuth } from '../hooks/useAuth';
+import { isNonPayingUser } from '../services/subscription';
 
 const SETTINGS_ITEMS = [
   {
@@ -52,7 +53,7 @@ const SETTINGS_ITEMS = [
 export function SettingsPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isTrialUser = Boolean(user?.usuarioTeste);
+  const isTrialUser = isNonPayingUser(user);
 
   return (
     <AppLayout>

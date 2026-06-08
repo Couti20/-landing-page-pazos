@@ -27,6 +27,7 @@ export function getAdminUser(): AuthUser {
     fullName: 'Administrador Lex',
     email: 'admin@lex.local',
     oab: '',
+    plan: 'elite',
     setupCompleted: true,
     isAdmin: true,
   };
@@ -50,6 +51,7 @@ export function getTrialUser(): AuthUser {
     fullName: 'Usuário Teste',
     email: 'trial@lex.local',
     oab: '000/SP 000',
+    plan: 'light',
     setupCompleted: true,
     usuarioTeste: true,
   };

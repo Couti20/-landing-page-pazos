@@ -41,6 +41,7 @@ export interface AuthUser {
   fullName: string;
   email: string;
   oab?: string;
+  plan?: string;
   isAdmin?: boolean;
   /**
    * True se usuário está em período de teste/trial com features bloqueadas.

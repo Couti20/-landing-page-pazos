@@ -7,6 +7,7 @@ import { TrialFeatureGate } from '../components/TrialFeatureGate';
 import { useProcessesData } from '../hooks/useProcessesData';
 import { useAuth } from '../hooks/useAuth';
 import type { ProcessStatus } from '../services/processService';
+import { isNonPayingUser } from '../services/subscription';
 import {
   PROCESS_SORT_STORAGE_KEY,
   type ProcessSort,
@@ -22,7 +23,7 @@ export function ProcessListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { processes, loadState, reload } = useProcessesData();
   const { user } = useAuth();
-  const isTrialUser = Boolean(user?.usuarioTeste);
+  const isTrialUser = isNonPayingUser(user);
 
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   // Filtro SEMPRE inicia em 'todos' — não persiste mais no localStorage

@@ -18,6 +18,7 @@ import { OabMonitoringSection } from '../components/assistant-settings/OabMonito
 import { WhatsAppIntegrationSection } from '../components/assistant-settings/WhatsAppIntegrationSection';
 import { NotificationPreferencesSection } from '../components/assistant-settings/NotificationPreferencesSection';
 import { useAuth } from '../hooks/useAuth';
+import { isNonPayingUser } from '../services/subscription';
 import type {
   NotificationPreferences,
   OabEntry,
@@ -135,7 +136,7 @@ export function AssistantSettingsPage() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
-  const isTrialUser = Boolean(user?.usuarioTeste);
+  const isTrialUser = isNonPayingUser(user);
 
   return (
     <AppLayout>

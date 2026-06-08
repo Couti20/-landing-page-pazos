@@ -76,5 +76,6 @@ def to_auth_user(user: User) -> AuthUser:
         fullName=user.full_name,
         email=user.email,
         oab=user.oab,
+        plan=user.plan,
         setupCompleted=user.setup_completed,
     )

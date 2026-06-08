@@ -11,7 +11,7 @@ import { useState, useCallback, useEffect, useRef, type FormEvent } from 'react'
 import type { AuthUser, LoginFormData, LoginFormErrors, LoginStatus } from '../types/auth';
 import { authService } from '../services/authService';
 import { ApiError, setAuthToken } from '../services/api';
-import { isAdminLogin } from '../services/adminAuth';
+import { isAdminLogin, isTrialLogin } from '../services/adminAuth';
 
 const INITIAL_FORM: LoginFormData = {
   email: '',
@@ -40,12 +40,13 @@ function parseRetryAfterSecondsFromText(message: string): number | null {
 function validateForm(data: LoginFormData): LoginFormErrors {
   const errors: LoginFormErrors = {};
   const adminShortcut = isAdminLogin(data.email, data.password);
+  const trialShortcut = isTrialLogin(data.email, data.password);
 
-  if (!adminShortcut && (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
+  if (!adminShortcut && !trialShortcut && (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
     errors.email = 'Informe um e-mail válido.';
   }
 
-  if (!adminShortcut && (!data.password || data.password.length < 6)) {
+  if (!adminShortcut && !trialShortcut && (!data.password || data.password.length < 6)) {
     errors.password = 'Informe sua senha.';
   }
 

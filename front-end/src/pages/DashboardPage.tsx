@@ -18,6 +18,7 @@ import { AppLayout } from '../layouts/AppLayout';
 import { TrialFeatureGate } from '../components/TrialFeatureGate';
 import { useAuth } from '../hooks/useAuth';
 import { dashboardService } from '../services/dashboardService';
+import { isNonPayingUser } from '../services/subscription';
 
 interface ChartTooltipProps {
   active?: boolean;
@@ -38,7 +39,7 @@ function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
 export function DashboardPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isTrialUser = Boolean(user?.usuarioTeste);
+  const isTrialUser = isNonPayingUser(user);
 
   const overviewQuery = useQuery({
     queryKey: ['dashboard', 'overview'],

@@ -67,8 +67,10 @@ function readStoredSession(): AuthSession | null {
         fullName:       user.fullName,
         email:          user.email,
         oab:            typeof user.oab === 'string' ? user.oab : undefined,
+        plan:           typeof user.plan === 'string' ? user.plan : undefined,
 
         isAdmin:        typeof user.isAdmin === 'boolean' ? user.isAdmin : false,
+        usuarioTeste:   typeof user.usuarioTeste === 'boolean' ? user.usuarioTeste : false,
 
         setupCompleted: typeof user.setupCompleted === 'boolean' ? user.setupCompleted : false,
       },
